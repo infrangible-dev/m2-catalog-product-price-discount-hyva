@@ -18,6 +18,7 @@ use Infrangible\CatalogProductPriceDiscountHyva\Plugin\Catalog\Block\Product\Pri
 use Magento\Catalog\Block\Product\Price as Subject;
 use Magento\Catalog\Model\Product;
 use Magento\Catalog\Pricing\Price\RegularPrice;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -82,6 +83,7 @@ class PriceTest extends TestCase
      *
      * @dataProvider getCasesWithoutDiscount
      */
+    #[DataProvider('getCasesWithoutDiscount')]
     public function testKeepsPrice(
         string $type,
         string $text,
