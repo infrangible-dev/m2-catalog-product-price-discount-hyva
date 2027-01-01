@@ -4,8 +4,8 @@
  * @license     http://www.opensource.org/licenses/mit-license.php MIT
  */
 /**
- * Updates the discount when Hyvä shows other prices: after selecting a variant of a configurable product (also in product
- * lists), custom options or a quantity with a tier price.
+ * Updates the discount when Hyvä shows other prices: after selecting a variant of a configurable product (also in
+ * product lists), custom options or a quantity with a tier price.
  */
 (function () {
     'use strict';
@@ -40,6 +40,7 @@
 
         return (percentage > 0 ? config.text : config.textWithoutPercentage)
             .replace('%amount', function () {
+                // eslint-disable-next-line infrangible/known-window-properties -- Hyvä writes it into its pages
                 return window.hyva.formatPrice(amount);
             })
             .replace('%percentage', String(percentage));
